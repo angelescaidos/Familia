@@ -73,7 +73,6 @@ body::before {
   transform: translateZ(0);
 }
 
-/* Capa oscura liviana */
 body::after {
   content: "";
   position: fixed;
@@ -85,7 +84,7 @@ body::after {
   pointer-events: none;
 }
 
-/* 🔮 Orbes de luz modernos */
+/* 🔮 Orbes de luz */
 .orb {
   position: fixed;
   border-radius: 50%;
@@ -145,7 +144,7 @@ main {
 .tab { display: none; }
 .tab.active { display: block; animation: fadeTab 0.4s ease; }
 
-/* ============== PANELES (estilo panel de cuotas) ============== */
+/* ============== PANELES ============== */
 .panel {
   position: relative;
   background: var(--bg-panel);
@@ -279,7 +278,7 @@ main {
   text-shadow: 0 0 8px var(--primary-glow);
 }
 
-/* ============== LORE / HISTORIA ============== */
+/* ============== LORE ============== */
 .lore-title {
   font-size: 17px;
   letter-spacing: 2px;
@@ -293,35 +292,11 @@ main {
   color: #c8d8de;
   font-size: 15px;
   line-height: 1.75;
-  margin-bottom: 14px;
   letter-spacing: 0.3px;
 }
 
 .lore p strong { color: var(--primary); text-shadow: 0 0 8px var(--primary-glow); }
-
 .lore p .lucifer { color: var(--danger); text-shadow: 0 0 8px var(--danger-glow); }
-
-.values-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.value-card {
-  background: rgba(0, 0, 0, 0.32);
-  border: 1px solid rgba(0, 243, 255, 0.25);
-  border-radius: 12px;
-  padding: 16px 12px;
-  text-align: center;
-  transition: var(--transition);
-}
-
-.value-card:hover { border-color: var(--primary); box-shadow: 0 0 16px var(--primary-glow); transform: translateY(-3px); }
-
-.value-card .vi { font-size: 26px; display: block; margin-bottom: 6px; filter: drop-shadow(0 0 8px var(--primary-glow)); }
-.value-card strong { display: block; color: var(--primary); font-size: 13px; letter-spacing: 2px; margin-bottom: 4px; }
-.value-card small { color: var(--text-muted); font-size: 11px; letter-spacing: 0.5px; }
 
 /* ============== RESUMEN EN VIVO ============== */
 .card-title {
@@ -637,7 +612,7 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 }
 .acc-note a { color: var(--primary); font-weight: 700; text-decoration: none; }
 
-/* ============== DOCK FLOTANTE MODERNO ============== */
+/* ============== DOCK FLOTANTE ============== */
 .dock {
   position: fixed;
   bottom: 14px;
@@ -686,7 +661,6 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 }
 
 @media (max-width: 480px) {
-  .values-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .mini-stats { gap: 8px; }
   .mini-stat strong { font-size: 26px; }
   .quick-nav { grid-template-columns: 1fr; }
@@ -733,14 +707,6 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
       <div class="panel-corner-label">HISTORIA</div>
       <h2 class="lore-title neon-text">🪽 QUIÉNES SOMOS</h2>
       <p>Ángeles Caídos no es solo un nombre: es nuestro <strong>origen</strong>. Cuando <span class="lucifer">Lucifer</span> fue arrojado del cielo, no cayó solo. Una legión de ángeles eligió seguirlo antes que vivir arrodillada. Nosotros somos esa legión: <strong>los que cayeron juntos</strong>, los que se negaron a doblegarse.</p>
-      <p>En las calles del servidor, esa caída es nuestra identidad. Perdimos el cielo, pero ganamos algo más fuerte: una <strong>familia forjada en el fuego</strong>. Cada miembro es un ángel que cayó de pie, y cada batalla es la prueba de que las alas rotas también vuelan.</p>
-      <p>Representamos al <strong>ángel luciferino</strong>: orgullo sin arrogancia, libertad sin caos, lealtad sin condiciones. No pedimos permiso para existir: <strong>tomamos nuestro lugar y lo defendemos juntos</strong>.</p>
-      <div class="values-grid">
-        <div class="value-card"><span class="vi">🪽</span><strong>HERMANDAD</strong><small>Caímos juntos, nos levantamos juntos.</small></div>
-        <div class="value-card"><span class="vi">⚔️</span><strong>LEALTAD</strong><small>La familia primero, siempre.</small></div>
-        <div class="value-card"><span class="vi">🔥</span><strong>DISCIPLINA</strong><small>El fuego se controla o te consume.</small></div>
-        <div class="value-card"><span class="vi">☠️</span><strong>RESPETO</strong><small>Se gana en la calle, no se exige.</small></div>
-      </div>
     </div>
 
     <div class="panel">
@@ -778,7 +744,7 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
         <h2 class="neon-text">💰 PAGOS DE HOY</h2>
         <span class="live-tag"><span class="dot"></span> EN VIVO</span>
       </div>
-      <p class="text-muted" id="todayLabel" style="color:var(--text-muted); font-size:13px; letter-spacing:1px; margin:-8px 0 18px;">Cargando...</p>
+      <p id="todayLabel" style="color:var(--text-muted); font-size:13px; letter-spacing:1px; margin:-8px 0 18px;">Cargando...</p>
 
       <div class="list-card paid">
         <h3>✓ PAGARON <span class="count" id="paidCount">0</span></h3>
