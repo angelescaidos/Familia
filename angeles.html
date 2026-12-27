@@ -31,10 +31,30 @@
   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Encendido de cartel neón (parpadeo real de tubo) */
+@keyframes neonOn {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  14% { opacity: 0.25; }
+  22% { opacity: 1; }
+  30% { opacity: 0.4; }
+  38% { opacity: 1; }
+  52% { opacity: 0.7; }
+  66% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
 @keyframes neon-pulse {
   0%, 100% { text-shadow: 0 0 10px var(--primary-glow), 0 0 25px var(--primary-glow), 0 0 45px var(--primary-glow); }
   50% { text-shadow: 0 0 5px var(--primary-glow), 0 0 12px var(--primary-glow), 0 0 22px var(--primary-glow); }
 }
+
+/* Ola de letras */
+@keyframes ltrWave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
 @keyframes neon-shift {
   0% { border-color: var(--primary); box-shadow: 0 0 8px var(--primary-glow); }
   50% { border-color: var(--secondary); box-shadow: 0 0 15px var(--secondary-glow); }
@@ -97,15 +117,15 @@ body::after {
 .orb-1 { width: 320px; height: 320px; background: #00f3ff; top: -90px; left: -110px; }
 .orb-2 { width: 280px; height: 280px; background: #0077ff; bottom: 8%; right: -120px; animation-delay: -4s; }
 
-/* ============== TOPBAR ============== */
+/* ============== TOPBAR (sin tuerca, logo centrado) ============== */
 .topbar {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 900;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  padding: 12px 18px;
+  padding: 13px 18px;
   background: rgba(3, 9, 11, 0.85);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -120,19 +140,6 @@ body::after {
   text-shadow: 0 0 12px var(--primary-glow);
   letter-spacing: 1px;
 }
-
-.topbar .panel-btn {
-  width: 40px; height: 40px;
-  border-radius: 12px;
-  border: 1px solid var(--warning);
-  color: var(--warning);
-  background: rgba(255, 215, 0, 0.08);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  text-decoration: none;
-  transition: var(--transition);
-}
-.topbar .panel-btn:hover { background: rgba(255, 215, 0, 0.2); box-shadow: 0 0 14px var(--warning-glow); }
 
 /* ============== LAYOUT ============== */
 main {
@@ -193,7 +200,7 @@ main {
 
 .neon-text { color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); animation: text-shift 3s infinite alternate; }
 
-/* ============== HERO ============== */
+/* ============== HERO + LOGO ANIMADO ============== */
 .hero {
   text-align: center;
   padding: 34px 10px 28px;
@@ -216,16 +223,24 @@ main {
 .hero h1 {
   font-family: 'Permanent Marker', cursive;
   font-size: clamp(44px, 11vw, 84px);
-  line-height: 0.95;
+  line-height: 1;
   color: #eafdff;
-  animation: neon-pulse 3s infinite;
   letter-spacing: 3px;
+  /* Enciende como cartel neón y después queda pulsando */
+  animation: neonOn 1.7s ease-out 1, neon-pulse 3s ease-in-out 1.7s infinite;
 }
 
-.hero h1 span { color: var(--primary); display: block; }
+.hero h1 .line { display: block; }
+.hero h1 .line-cyan { color: var(--primary); }
+
+.hero h1 .ltr {
+  display: inline-block;
+  animation: ltrWave 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
 
 .hero .motto {
-  margin-top: 16px;
+  margin-top: 18px;
   color: #cfeef7;
   font-style: italic;
   font-size: 15px;
@@ -678,7 +693,6 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 
 <header class="topbar">
   <div class="brand">⚔️ ÁNGELES CAÍDOS ☠️🪽</div>
-  <a class="panel-btn" href="panel.html" title="Panel de administración">⚙️</a>
 </header>
 
 <main>
@@ -688,7 +702,10 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 
     <div class="hero">
       <div class="hero-chip">★ FAMILIA OFICIAL · LATAM 1 ★</div>
-      <h1>ÁNGELES<span>CAÍDOS</span></h1>
+      <h1>
+        <span class="line"><span class="ltr" style="--i:0">Á</span><span class="ltr" style="--i:1">N</span><span class="ltr" style="--i:2">G</span><span class="ltr" style="--i:3">E</span><span class="ltr" style="--i:4">L</span><span class="ltr" style="--i:5">E</span><span class="ltr" style="--i:6">S</span></span>
+        <span class="line line-cyan"><span class="ltr" style="--i:7">C</span><span class="ltr" style="--i:8">A</span><span class="ltr" style="--i:9">Í</span><span class="ltr" style="--i:10">D</span><span class="ltr" style="--i:11">O</span><span class="ltr" style="--i:12">S</span></span>
+      </h1>
       <p class="motto">"Del cielo caímos, del infierno nos alzamos"</p>
       <div class="leader-line">
         <span class="mini-chip">👑 LÍDER: Sr_Dahmer</span>
