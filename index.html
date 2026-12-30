@@ -31,7 +31,6 @@
   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Encendido de cartel neón (parpadeo real de tubo) */
 @keyframes neonOn {
   0% { opacity: 0; }
   8% { opacity: 1; }
@@ -43,18 +42,11 @@
   66% { opacity: 1; }
   100% { opacity: 1; }
 }
-
 @keyframes neon-pulse {
   0%, 100% { text-shadow: 0 0 10px var(--primary-glow), 0 0 25px var(--primary-glow), 0 0 45px var(--primary-glow); }
   50% { text-shadow: 0 0 5px var(--primary-glow), 0 0 12px var(--primary-glow), 0 0 22px var(--primary-glow); }
 }
-
-/* Ola de letras */
-@keyframes ltrWave {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
+@keyframes ltrWave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes neon-shift {
   0% { border-color: var(--primary); box-shadow: 0 0 8px var(--primary-glow); }
   50% { border-color: var(--secondary); box-shadow: 0 0 15px var(--secondary-glow); }
@@ -83,7 +75,6 @@ body {
   overflow-x: hidden;
 }
 
-/* 🖼️ Wallpaper fijo */
 body::before {
   content: "";
   position: fixed;
@@ -104,23 +95,33 @@ body::after {
   pointer-events: none;
 }
 
-/* 🔮 Orbes de luz */
-.orb {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.22;
-  z-index: -1;
-  pointer-events: none;
-  animation: floatOrb 9s ease-in-out infinite;
-}
+.orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.22; z-index: -1; pointer-events: none; animation: floatOrb 9s ease-in-out infinite; }
 .orb-1 { width: 320px; height: 320px; background: #00f3ff; top: -90px; left: -110px; }
 .orb-2 { width: 280px; height: 280px; background: #0077ff; bottom: 8%; right: -120px; animation-delay: -4s; }
 
-/* ============== TOPBAR (sin tuerca, logo centrado) ============== */
-.topbar {
+/* BARRA DE ESTADO DE CONEXIÓN */
+.conn-bar {
   position: fixed;
   top: 0; left: 0; right: 0;
+  z-index: 950;
+  padding: 6px 14px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: var(--transition);
+}
+.conn-bar.ok { background: rgba(0, 255, 157, 0.15); color: var(--success); border-bottom: 1px solid var(--success); }
+.conn-bar.loading { background: rgba(0, 243, 255, 0.15); color: var(--primary); border-bottom: 1px solid var(--primary); }
+.conn-bar.error { background: rgba(255, 42, 109, 0.2); color: var(--danger); border-bottom: 1px solid var(--danger); }
+.conn-bar .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+.conn-bar.ok .dot { background: var(--success); animation: livePulse 1.5s infinite; }
+.conn-bar.loading .dot { background: var(--primary); animation: livePulse 1s infinite; }
+.conn-bar.error .dot { background: var(--danger); animation: livePulse 0.5s infinite; }
+
+.topbar {
+  position: fixed;
+  top: 28px; left: 0; right: 0;
   z-index: 900;
   display: flex;
   justify-content: center;
@@ -141,17 +142,15 @@ body::after {
   letter-spacing: 1px;
 }
 
-/* ============== LAYOUT ============== */
 main {
   max-width: 800px;
   margin: 0 auto;
-  padding: 78px 16px 130px;
+  padding: 106px 16px 130px;
 }
 
 .tab { display: none; }
 .tab.active { display: block; animation: fadeTab 0.4s ease; }
 
-/* ============== PANELES ============== */
 .panel {
   position: relative;
   background: var(--bg-panel);
@@ -200,11 +199,7 @@ main {
 
 .neon-text { color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); animation: text-shift 3s infinite alternate; }
 
-/* ============== HERO + LOGO ANIMADO ============== */
-.hero {
-  text-align: center;
-  padding: 34px 10px 28px;
-}
+.hero { text-align: center; padding: 34px 10px 28px; }
 
 .hero-chip {
   display: inline-block;
@@ -226,248 +221,70 @@ main {
   line-height: 1;
   color: #eafdff;
   letter-spacing: 3px;
-  /* Enciende como cartel neón y después queda pulsando */
   animation: neonOn 1.7s ease-out 1, neon-pulse 3s ease-in-out 1.7s infinite;
 }
 
 .hero h1 .line { display: block; }
 .hero h1 .line-cyan { color: var(--primary); }
+.hero h1 .ltr { display: inline-block; animation: ltrWave 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.09s); }
+.hero .motto { margin-top: 18px; color: #cfeef7; font-style: italic; font-size: 15px; letter-spacing: 0.5px; }
+.hero .leader-line { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-.hero h1 .ltr {
-  display: inline-block;
-  animation: ltrWave 2.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.09s);
-}
-
-.hero .motto {
-  margin-top: 18px;
-  color: #cfeef7;
-  font-style: italic;
-  font-size: 15px;
-  letter-spacing: 0.5px;
-}
-
-.hero .leader-line {
-  margin-top: 16px;
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.mini-chip {
-  padding: 6px 16px;
-  border-radius: 50px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  border: 1px solid var(--warning);
-  color: var(--warning);
-  background: rgba(255, 215, 0, 0.08);
-}
+.mini-chip { padding: 6px 16px; border-radius: 50px; font-size: 11px; font-weight: 700; letter-spacing: 2px; border: 1px solid var(--warning); color: var(--warning); background: rgba(255, 215, 0, 0.08); }
 .mini-chip.cyan { border-color: var(--primary); color: var(--primary); background: rgba(0, 243, 255, 0.08); animation: neon-shift 4s infinite alternate; }
 
-/* ============== TICKER ============== */
-.ticker {
-  overflow: hidden;
-  border-top: 1px solid rgba(0, 243, 255, 0.3);
-  border-bottom: 1px solid rgba(0, 243, 255, 0.3);
-  background: rgba(0, 243, 255, 0.05);
-  margin: 0 -16px 18px;
-}
+.ticker { overflow: hidden; border-top: 1px solid rgba(0, 243, 255, 0.3); border-bottom: 1px solid rgba(0, 243, 255, 0.3); background: rgba(0, 243, 255, 0.05); margin: 0 -16px 18px; }
+.ticker-inner { display: flex; gap: 44px; white-space: nowrap; padding: 9px 0; animation: tickerMove 22s linear infinite; width: max-content; }
+.ticker-inner span { color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 4px; text-shadow: 0 0 8px var(--primary-glow); }
 
-.ticker-inner {
-  display: flex;
-  gap: 44px;
-  white-space: nowrap;
-  padding: 9px 0;
-  animation: tickerMove 22s linear infinite;
-  width: max-content;
-}
-
-.ticker-inner span {
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  text-shadow: 0 0 8px var(--primary-glow);
-}
-
-/* ============== LORE ============== */
-.lore-title {
-  font-size: 17px;
-  letter-spacing: 2px;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.lore p {
-  color: #c8d8de;
-  font-size: 15px;
-  line-height: 1.75;
-  letter-spacing: 0.3px;
-}
-
+.lore-title { font-size: 17px; letter-spacing: 2px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.lore p { color: #c8d8de; font-size: 15px; line-height: 1.75; letter-spacing: 0.3px; }
 .lore p strong { color: var(--primary); text-shadow: 0 0 8px var(--primary-glow); }
 .lore p .lucifer { color: var(--danger); text-shadow: 0 0 8px var(--danger-glow); }
 
-/* ============== RESUMEN EN VIVO ============== */
-.card-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  flex-wrap: wrap;
-}
-
+.card-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
 .card-title h2 { font-size: 17px; letter-spacing: 2px; }
 
-.live-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 50px;
-  background: rgba(0, 255, 157, 0.08);
-  border: 1px solid var(--success);
-  color: var(--success);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
+.live-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 50px; background: rgba(0, 255, 157, 0.08); border: 1px solid var(--success); color: var(--success); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
 .live-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: livePulse 1.5s infinite; }
 
-.mini-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 20px;
-}
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
 
-.mini-stat {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(0, 243, 255, 0.22);
-  border-radius: 12px;
-  padding: 16px 6px;
-  text-align: center;
-  transition: var(--transition);
-}
+.mini-stat { background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 243, 255, 0.22); border-radius: 12px; padding: 16px 6px; text-align: center; transition: var(--transition); }
 .mini-stat:hover { border-color: var(--primary); box-shadow: 0 0 14px var(--primary-glow); }
 
-.mini-stat strong {
-  display: block;
-  font-size: 32px;
-  line-height: 1;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 8px var(--primary-glow));
-}
+.mini-stat strong { display: block; font-size: 32px; line-height: 1; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 8px var(--primary-glow)); }
 .mini-stat strong.green { background: linear-gradient(135deg, var(--success), var(--primary)); -webkit-background-clip: text; }
 .mini-stat strong.red { background: linear-gradient(135deg, var(--danger), #ff8c00); -webkit-background-clip: text; filter: drop-shadow(0 0 8px var(--danger-glow)); }
-
 .mini-stat span { display: block; margin-top: 7px; font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
 
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  color: var(--text-muted);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
+.progress-label { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
 .progress-label strong { color: var(--primary); text-shadow: 0 0 8px var(--primary-glow); }
 
-.progress-track {
-  height: 12px;
-  border-radius: 50px;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(0, 243, 255, 0.25);
-  overflow: hidden;
-  margin-bottom: 20px;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 50px;
-  background: linear-gradient(90deg, var(--secondary), var(--primary), var(--success));
-  box-shadow: 0 0 14px var(--primary-glow);
-  transition: width 0.9s ease;
-}
+.progress-track { height: 12px; border-radius: 50px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(0, 243, 255, 0.25); overflow: hidden; margin-bottom: 20px; }
+.progress-fill { height: 100%; width: 0%; border-radius: 50px; background: linear-gradient(90deg, var(--secondary), var(--primary), var(--success)); box-shadow: 0 0 14px var(--primary-glow); transition: width 0.9s ease; }
 
 .quick-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
-.quick-btn {
-  padding: 14px 6px;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 243, 255, 0.35);
-  background: rgba(0, 243, 255, 0.06);
-  color: var(--primary);
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: var(--transition);
-  text-align: center;
-}
+.quick-btn { padding: 14px 6px; border-radius: 12px; border: 1px solid rgba(0, 243, 255, 0.35); background: rgba(0, 243, 255, 0.06); color: var(--primary); font-family: inherit; font-weight: 700; font-size: 11px; letter-spacing: 1px; cursor: pointer; transition: var(--transition); text-align: center; }
 .quick-btn .qi { display: block; font-size: 22px; margin-bottom: 4px; }
 .quick-btn:hover { background: rgba(0, 243, 255, 0.16); box-shadow: 0 0 14px var(--primary-glow); transform: translateY(-2px); }
 
-/* ============== LISTAS DE PAGOS ============== */
-.list-card {
-  background: rgba(4, 12, 16, 0.50);
-  border: 1px solid rgba(0, 243, 255, 0.22);
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 14px;
-}
+.list-card { background: rgba(4, 12, 16, 0.50); border: 1px solid rgba(0, 243, 255, 0.22); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
 .list-card:last-child { margin-bottom: 0; }
 
-.list-card h3 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  letter-spacing: 2px;
-  padding-bottom: 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid rgba(0, 243, 255, 0.18);
-}
-
+.list-card h3 { display: flex; justify-content: space-between; align-items: center; font-size: 14px; letter-spacing: 2px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(0, 243, 255, 0.18); }
 .list-card.paid h3 { color: var(--success); text-shadow: 0 0 8px var(--success-glow); }
 .list-card.pending h3 { color: var(--danger); text-shadow: 0 0 8px var(--danger-glow); }
-
 .list-card h3 .count { padding: 2px 12px; border-radius: 50px; font-size: 12px; }
 .list-card.paid h3 .count { background: rgba(0, 255, 157, 0.12); border: 1px solid var(--success); }
 .list-card.pending h3 .count { background: rgba(255, 42, 109, 0.12); border: 1px solid var(--danger); }
 
-.row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.30);
-  margin-bottom: 8px;
-  transition: var(--transition);
-}
+.row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.30); margin-bottom: 8px; transition: var(--transition); }
 .row:last-child { margin-bottom: 0; }
 .row:hover { transform: translateX(5px); }
 
-.row .dot {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800;
-  font-size: 15px;
-  flex-shrink: 0;
-}
+.row .dot { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; flex-shrink: 0; }
 .row.paid .dot { background: rgba(0, 255, 157, 0.15); color: var(--success); border: 1px solid var(--success); box-shadow: 0 0 8px var(--success-glow); }
 .row.pending .dot { background: rgba(255, 42, 109, 0.15); color: var(--danger); border: 1px solid var(--danger); animation: dangerPulse 2s infinite; }
 
@@ -477,28 +294,9 @@ main {
 .row.paid .info small { color: var(--success); }
 .row.pending .info small { color: var(--danger); }
 
-.list-empty {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 18px 10px;
-  border: 1px dashed rgba(0, 243, 255, 0.25);
-  border-radius: 12px;
-  font-size: 14px;
-  letter-spacing: 1px;
-}
+.list-empty { text-align: center; color: var(--text-muted); padding: 18px 10px; border: 1px dashed rgba(0, 243, 255, 0.25); border-radius: 12px; font-size: 14px; letter-spacing: 1px; }
 
-/* ============== EQUIPO ============== */
-.team-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--bg-card);
-  border: 1px solid rgba(0, 243, 255, 0.22);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  transition: var(--transition);
-}
+.team-row { display: flex; align-items: center; gap: 14px; background: var(--bg-card); border: 1px solid rgba(0, 243, 255, 0.22); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; transition: var(--transition); }
 .team-row:last-child { margin-bottom: 0; }
 .team-row:hover { border-color: var(--primary); box-shadow: 0 0 14px var(--primary-glow); transform: translateX(4px); }
 
@@ -507,59 +305,19 @@ main {
 .team-row.st-med { border-left: 4px solid var(--warning); }
 .team-row.st-new { border-left: 4px solid var(--info); }
 
-.team-avatar {
-  width: 46px; height: 46px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #001318;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Permanent Marker', cursive;
-  font-size: 17px;
-  flex-shrink: 0;
-  border: 2px solid rgba(0, 243, 255, 0.6);
-  box-shadow: 0 0 10px var(--primary-glow);
-}
+.team-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #001318; display: flex; align-items: center; justify-content: center; font-family: 'Permanent Marker', cursive; font-size: 17px; flex-shrink: 0; border: 2px solid rgba(0, 243, 255, 0.6); box-shadow: 0 0 10px var(--primary-glow); }
 
 .team-row .tinfo { flex: 1; min-width: 0; }
 .team-row .tinfo strong { display: block; font-size: 16px; color: #eafdff; letter-spacing: 0.3px; }
 
-.team-row .status {
-  padding: 4px 12px;
-  border-radius: 50px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
+.team-row .status { padding: 4px 12px; border-radius: 50px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
 .status.ok { background: rgba(0, 255, 157, 0.12); color: var(--success); border: 1px solid var(--success); }
 .status.high { background: rgba(255, 42, 109, 0.12); color: var(--danger); border: 1px solid var(--danger); }
 .status.med { background: rgba(255, 215, 0, 0.12); color: var(--warning); border: 1px solid var(--warning); }
 .status.new { background: rgba(0, 180, 255, 0.12); color: var(--info); border: 1px solid var(--info); }
 
-/* ============== ACORDEONES ============== */
-details.acc {
-  background: var(--bg-panel);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 243, 255, 0.30);
-  border-radius: var(--radius);
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-
-details.acc summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 18px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 1.5px;
-  color: var(--primary);
-  text-shadow: 0 0 8px var(--primary-glow);
-}
+details.acc { background: var(--bg-panel); backdrop-filter: blur(10px); border: 1px solid rgba(0, 243, 255, 0.30); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; }
+details.acc summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; letter-spacing: 1.5px; color: var(--primary); text-shadow: 0 0 8px var(--primary-glow); }
 details.acc summary::-webkit-details-marker { display: none; }
 details.acc summary::after { content: "＋"; font-size: 20px; color: var(--primary); transition: var(--transition); }
 details.acc[open] summary::after { content: "－"; }
@@ -569,14 +327,7 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 
 .rank-block { margin-bottom: 18px; }
 .rank-block:last-child { margin-bottom: 0; }
-.rank-block h4 {
-  font-size: 15px;
-  letter-spacing: 1.5px;
-  color: var(--primary);
-  margin-bottom: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(0, 243, 255, 0.18);
-}
+.rank-block h4 { font-size: 15px; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(0, 243, 255, 0.18); }
 .rank-block.gold h4 { color: var(--warning); border-bottom-color: rgba(255, 215, 0, 0.3); }
 .rank-block ul { list-style: none; }
 .rank-block ul li { font-size: 14px; color: var(--text-muted); padding: 3px 0 3px 16px; position: relative; }
@@ -588,46 +339,15 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 .honor-block h4 { font-size: 14px; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 4px; }
 .honor-block p { font-size: 14px; color: var(--text-muted); }
 
-.bible-row {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.30);
-  border: 1px solid rgba(0, 243, 255, 0.15);
-  border-radius: 10px;
-  margin-bottom: 8px;
-}
+.bible-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; background: rgba(0, 0, 0, 0.30); border: 1px solid rgba(0, 243, 255, 0.15); border-radius: 10px; margin-bottom: 8px; }
 .bible-row:last-child { margin-bottom: 0; }
-
-.bible-row .b-num {
-  min-width: 30px; height: 30px;
-  border-radius: 8px;
-  background: rgba(0, 243, 255, 0.10);
-  border: 1px solid var(--primary);
-  color: var(--primary);
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700;
-  font-size: 13px;
-  flex-shrink: 0;
-}
-
+.bible-row .b-num { min-width: 30px; height: 30px; border-radius: 8px; background: rgba(0, 243, 255, 0.10); border: 1px solid var(--primary); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
 .bible-row .b-text { font-size: 14px; color: var(--text-muted); }
 .bible-row .b-text strong { color: var(--primary); letter-spacing: 1px; }
 
-.acc-note {
-  margin-top: 14px;
-  padding: 14px 16px;
-  background: rgba(255, 215, 0, 0.06);
-  border: 1px solid var(--warning);
-  border-left: 4px solid var(--warning);
-  border-radius: 10px;
-  font-size: 13px;
-  color: #ffe9a8;
-}
+.acc-note { margin-top: 14px; padding: 14px 16px; background: rgba(255, 215, 0, 0.06); border: 1px solid var(--warning); border-left: 4px solid var(--warning); border-radius: 10px; font-size: 13px; color: #ffe9a8; }
 .acc-note a { color: var(--primary); font-weight: 700; text-decoration: none; }
 
-/* ============== DOCK FLOTANTE ============== */
 .dock {
   position: fixed;
   bottom: 14px;
@@ -648,32 +368,9 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
   box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 243, 255, 0.15);
 }
 
-.dock button {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  padding: 8px 2px;
-  border-radius: 50px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
+.dock button { flex: 1; border: 0; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 8px 2px; border-radius: 50px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; transition: var(--transition); }
 .dock button .ni { font-size: 19px; }
-
-.dock button.active {
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #001318;
-  box-shadow: 0 0 18px var(--primary-glow);
-}
+.dock button.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #001318; box-shadow: 0 0 18px var(--primary-glow); }
 
 @media (max-width: 480px) {
   .mini-stats { gap: 8px; }
@@ -691,15 +388,17 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
 
+<div class="conn-bar loading" id="connBar">
+  <span class="dot"></span><span id="connText">Conectando con Firebase...</span>
+</div>
+
 <header class="topbar">
   <div class="brand">⚔️ ÁNGELES CAÍDOS ☠️🪽</div>
 </header>
 
 <main>
 
-  <!-- ============ INICIO ============ -->
   <section class="tab active" id="tab-inicio">
-
     <div class="hero">
       <div class="hero-chip">★ FAMILIA OFICIAL · LATAM 1 ★</div>
       <h1>
@@ -753,7 +452,6 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
     </div>
   </section>
 
-  <!-- ============ PAGOS ============ -->
   <section class="tab" id="tab-pagos">
     <div class="panel">
       <div class="panel-corner-label">PAGOS</div>
@@ -775,7 +473,6 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
     </div>
   </section>
 
-  <!-- ============ EQUIPO ============ -->
   <section class="tab" id="tab-equipo">
     <div class="panel">
       <div class="panel-corner-label">ROSTER</div>
@@ -787,7 +484,6 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
     </div>
   </section>
 
-  <!-- ============ REGLAS ============ -->
   <section class="tab" id="tab-reglas">
     <div class="panel" style="padding-bottom:10px;">
       <div class="panel-corner-label">NORMAS</div>
@@ -798,93 +494,12 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
     <details class="acc">
       <summary>👑 GUÍA DE RANGOS</summary>
       <div class="acc-body">
-        <div class="rank-block">
-          <h4>1. 🪖 NOVATO</h4>
-          <ul>
-            <li>Representan la fuerza laboral inicial de la familia.</li>
-            <li>Se encuentran en período de prueba.</li>
-            <li>Aprender reglas y normas.</li>
-            <li>Ganarse la confianza.</li>
-            <li>Misiones sencillas (reparación de autos, recolección de vehículos).</li>
-          </ul>
-          <h5>Tareas de apoyo:</h5>
-          <ul>
-            <li>Activos en la mansión.</li>
-            <li>Organizarse para recuperar vehículos.</li>
-            <li>Buena actitud e integrarse.</li>
-          </ul>
-        </div>
-        <div class="rank-block">
-          <h4>2. 📻 RECLUTADOR</h4>
-          <ul>
-            <li>Responsables de reclutar.</li>
-            <li>Realizar entrevistas.</li>
-            <li>Llevar novatos a la mansión.</li>
-            <li>Guiar a novatos.</li>
-          </ul>
-          <h5>Tareas de apoyo:</h5>
-          <ul>
-            <li>Reclutar constantemente.</li>
-            <li>Avisos básicos en radio (cuota, guerras).</li>
-            <li>Mensaje a radio 30 min antes de guerra.</li>
-          </ul>
-        </div>
-        <div class="rank-block">
-          <h4>3. 🤝 PERSONA DE CONFIANZA</h4>
-          <ul>
-            <li>Encargado de reclutadores y novatos (cuota y encomiendas).</li>
-            <li>Mantener el orden.</li>
-          </ul>
-          <h5>Tareas de apoyo:</h5>
-          <ul>
-            <li>Avisos en WhatsApp sobre cuotas.</li>
-            <li>Avisos en radio sobre cuotas y comunicados internos.</li>
-            <li>Comunicados sobre quiénes van a guerra.</li>
-            <li>Supervisar novatos.</li>
-            <li>Comprar abastecimiento con el líder.</li>
-          </ul>
-        </div>
-        <div class="rank-block">
-          <h4>4. 💰 ADMINISTRADOR</h4>
-          <ul>
-            <li>Control de bóveda y pago de cuota.</li>
-            <li>Supervisa rangos inferiores (solicitar degradaciones, expulsiones, advertencias RP).</li>
-          </ul>
-          <h5>Tareas de apoyo:</h5>
-          <ul>
-            <li>Reforzar avisos de cuotas (WhatsApp/radio).</li>
-            <li>Coordinar tareas diarias de inferiores.</li>
-            <li>Apoyar a vice líderes.</li>
-            <li>Seguimiento de reportes (cuotas, tareas, disciplina).</li>
-          </ul>
-        </div>
-        <div class="rank-block gold">
-          <h4>5. 🛡️ VICE LÍDER</h4>
-          <ul>
-            <li>Segundo al mando, administración diaria, asegurar órdenes, decisiones en ausencia.</li>
-            <li>Coordina ascensos/degradaciones, enseña reglas.</li>
-          </ul>
-          <h5>Tareas de apoyo:</h5>
-          <ul>
-            <li>Comunicados oficiales con administradores.</li>
-            <li>Asegurar que rangos cumplan funciones.</li>
-            <li>Supervisar actividades generales.</li>
-          </ul>
-        </div>
-        <div class="rank-block gold">
-          <h4>6. 👑 LÍDER</h4>
-          <ul>
-            <li>Encargado de toda la familia, decisiones finales, bienestar.</li>
-            <li>Directrices y objetivos, negocios/alianzas, conflictos, disciplina.</li>
-          </ul>
-          <h5>Tareas de apoyo:</h5>
-          <ul>
-            <li>Respaldar gestión de Sub Líder/administradores.</li>
-            <li>Supervisar cumplimiento de funciones.</li>
-            <li>Motivar e integrar.</li>
-            <li>Comprar abastecimiento con personas de confianza.</li>
-          </ul>
-        </div>
+        <div class="rank-block"><h4>1. 🪖 NOVATO</h4><ul><li>Representan la fuerza laboral inicial de la familia.</li><li>Se encuentran en período de prueba.</li><li>Aprender reglas y normas.</li><li>Ganarse la confianza.</li><li>Misiones sencillas (reparación de autos, recolección de vehículos).</li></ul><h5>Tareas de apoyo:</h5><ul><li>Activos en la mansión.</li><li>Organizarse para recuperar vehículos.</li><li>Buena actitud e integrarse.</li></ul></div>
+        <div class="rank-block"><h4>2. 📻 RECLUTADOR</h4><ul><li>Responsables de reclutar.</li><li>Realizar entrevistas.</li><li>Llevar novatos a la mansión.</li><li>Guiar a novatos.</li></ul><h5>Tareas de apoyo:</h5><ul><li>Reclutar constantemente.</li><li>Avisos básicos en radio (cuota, guerras).</li><li>Mensaje a radio 30 min antes de guerra.</li></ul></div>
+        <div class="rank-block"><h4>3. 🤝 PERSONA DE CONFIANZA</h4><ul><li>Encargado de reclutadores y novatos (cuota y encomiendas).</li><li>Mantener el orden.</li></ul><h5>Tareas de apoyo:</h5><ul><li>Avisos en WhatsApp sobre cuotas.</li><li>Avisos en radio sobre cuotas y comunicados internos.</li><li>Comunicados sobre quiénes van a guerra.</li><li>Supervisar novatos.</li><li>Comprar abastecimiento con el líder.</li></ul></div>
+        <div class="rank-block"><h4>4. 💰 ADMINISTRADOR</h4><ul><li>Control de bóveda y pago de cuota.</li><li>Supervisa rangos inferiores (solicitar degradaciones, expulsiones, advertencias RP).</li></ul><h5>Tareas de apoyo:</h5><ul><li>Reforzar avisos de cuotas (WhatsApp/radio).</li><li>Coordinar tareas diarias de inferiores.</li><li>Apoyar a vice líderes.</li><li>Seguimiento de reportes (cuotas, tareas, disciplina).</li></ul></div>
+        <div class="rank-block gold"><h4>5. 🛡️ VICE LÍDER</h4><ul><li>Segundo al mando, administración diaria, asegurar órdenes, decisiones en ausencia.</li><li>Coordina ascensos/degradaciones, enseña reglas.</li></ul><h5>Tareas de apoyo:</h5><ul><li>Comunicados oficiales con administradores.</li><li>Asegurar que rangos cumplan funciones.</li><li>Supervisar actividades generales.</li></ul></div>
+        <div class="rank-block gold"><h4>6. 👑 LÍDER</h4><ul><li>Encargado de toda la familia, decisiones finales, bienestar.</li><li>Directrices y objetivos, negocios/alianzas, conflictos, disciplina.</li></ul><h5>Tareas de apoyo:</h5><ul><li>Respaldar gestión de Sub Líder/administradores.</li><li>Supervisar cumplimiento de funciones.</li><li>Motivar e integrar.</li><li>Comprar abastecimiento con personas de confianza.</li></ul></div>
         <div class="acc-note">📌 <strong>NOTA FINAL:</strong> Las tareas extras (avisos, comunicados, apoyo en mansión, buena actitud, integración) son colaborativas, pero cada rango debe asegurarse de que sus subordinados las cumplan.</div>
       </div>
     </details>
@@ -912,7 +527,6 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 
 </main>
 
-<!-- ============ DOCK FLOTANTE ============ -->
 <nav class="dock">
   <button class="active" data-tab="inicio"><span class="ni">🏠</span>INICIO</button>
   <button data-tab="pagos"><span class="ni">💰</span>PAGOS</button>
@@ -922,7 +536,7 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, enableNetwork, disableNetwork } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAJ6vYuvVHDcOwKdqm-QI7-_j9mj8LwqlA",
@@ -938,12 +552,27 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
+// ESTADO DE LA APP
 let members = [];
 let payments = [];
-
+let membersLoaded = false;
+let paymentsLoaded = false;
 const GRACE_PERIOD_DAYS = 14;
 
-function esc(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+// ============================================================
+// UI DE CONEXIÓN
+// ============================================================
+function setConnState(state, text) {
+  const bar = $("connBar");
+  bar.className = "conn-bar " + state;
+  $("connText").textContent = text;
+  console.log(`[CONEXIÓN] ${state}: ${text}`);
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function esc(str) { const d = document.createElement('div'); d.textContent = str || ''; return d.innerHTML; }
 
 function localDate() {
   const d = new Date();
@@ -961,13 +590,28 @@ function formatDateLong(dateStr) {
   return `${p[2]}/${p[1]}/${p[0]}`;
 }
 
+// Convierte Timestamp de Firebase o string a Date
+function toDate(value) {
+  if (!value) return null;
+  if (typeof value === 'string') return new Date(value);
+  if (value.toDate) return value.toDate();
+  if (value instanceof Date) return value;
+  return null;
+}
+
+// ============================================================
+// LÓGICA DE PAGOS Y ESTADO
+// ============================================================
 function getActivePayment(memberId, date) {
-  const mp = payments.filter(p => p.memberId === memberId && p.paid === true);
+  const mp = payments.filter(p => p && p.memberId === memberId && p.paid === true);
   for (const payment of mp) {
-    const paymentDate = new Date(payment.date); paymentDate.setHours(0,0,0,0);
-    const checkDate = new Date(date); checkDate.setHours(0,0,0,0);
+    const paymentDate = new Date(payment.date);
+    paymentDate.setHours(0,0,0,0);
+    const checkDate = new Date(date);
+    checkDate.setHours(0,0,0,0);
     const coverageDays = payment.coverageDays || 1;
-    const endDate = new Date(paymentDate); endDate.setDate(endDate.getDate() + coverageDays - 1);
+    const endDate = new Date(paymentDate);
+    endDate.setDate(endDate.getDate() + coverageDays - 1);
     if (checkDate >= paymentDate && checkDate <= endDate) {
       return { payment, daysLeft: daysBetween(checkDate, endDate) + 1 };
     }
@@ -976,7 +620,8 @@ function getActivePayment(memberId, date) {
 }
 
 function getLastPayment(memberId) {
-  const mp = payments.filter(p => p.memberId === memberId && p.paid === true)
+  const mp = payments
+    .filter(p => p && p.memberId === memberId && p.paid === true)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   return mp.length ? mp[0] : null;
 }
@@ -990,8 +635,8 @@ function getMemberStatus(memberId, referenceDate) {
 
   let daysSinceReg = 0;
   if (member.createdAt) {
-    const created = member.createdAt.toDate ? member.createdAt.toDate() : new Date(member.createdAt);
-    daysSinceReg = daysBetween(created, referenceDate);
+    const created = toDate(member.createdAt);
+    if (created) daysSinceReg = daysBetween(created, referenceDate);
   }
 
   const last = getLastPayment(memberId);
@@ -1005,79 +650,125 @@ function getMemberStatus(memberId, referenceDate) {
   return { label: "Vulnerable", class: "high" };
 }
 
-onSnapshot(collection(db, "members"), snap => {
-  members = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  renderLive();
-}, err => console.error(err));
+// ============================================================
+// LISTENERS DE FIREBASE (con includeMetadataChanges para forzar refresh)
+// ============================================================
+const membersUnsub = onSnapshot(
+  collection(db, "members"),
+  { includeMetadataChanges: true },
+  (snapshot) => {
+    console.log(`[FIREBASE] Members snapshot: ${snapshot.docs.length} docs, fromCache=${snapshot.metadata.fromCache}`);
+    members = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    membersLoaded = true;
+    updateConnState();
+    renderLive();
+  },
+  (error) => {
+    console.error("[FIREBASE] Members error:", error);
+    setConnState("error", `Error al cargar integrantes: ${error.code || error.message}`);
+  }
+);
 
-onSnapshot(collection(db, "payments"), snap => {
-  payments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  renderLive();
-}, err => console.error(err));
+const paymentsUnsub = onSnapshot(
+  collection(db, "payments"),
+  { includeMetadataChanges: true },
+  (snapshot) => {
+    console.log(`[FIREBASE] Payments snapshot: ${snapshot.docs.length} docs, fromCache=${snapshot.metadata.fromCache}`);
+    payments = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p !== null);
+    paymentsLoaded = true;
+    updateConnState();
+    renderLive();
+  },
+  (error) => {
+    console.error("[FIREBASE] Payments error:", error);
+    setConnState("error", `Error al cargar pagos: ${error.code || error.message}`);
+  }
+);
 
-function renderLive() {
-  const today = localDate();
-  $("todayLabel").textContent = `Hoy: ${formatDateLong(today)} · Cuota diaria: 1.000 R$`;
-
-  const paid = [];
-  const pending = [];
-
-  members.forEach(m => {
-    const ap = getActivePayment(m.id, today);
-    if (ap) paid.push({ member: m, active: ap });
-    else pending.push(m);
-  });
-
-  paid.sort((a, b) => a.member.name.localeCompare(b.member.name, "es"));
-  pending.sort((a, b) => a.name.localeCompare(b.name, "es"));
-
-  $("statMembers").textContent = members.length;
-  $("statPaid").textContent = paid.length;
-  $("statPending").textContent = pending.length;
-  $("paidCount").textContent = paid.length;
-  $("pendingCount").textContent = pending.length;
-  $("membersTotal").textContent = members.length;
-
-  const pct = members.length ? Math.round((paid.length / members.length) * 100) : 0;
-  $("progressPct").textContent = pct + "%";
-  $("progressFill").style.width = pct + "%";
-
-  $("paidList").innerHTML = paid.length ? paid.map(({ member, active }) => `
-    <div class="row paid">
-      <div class="dot">✓</div>
-      <div class="info">
-        <strong>${esc(member.name)}</strong>
-        <small>${(active.payment.amount || 1000).toLocaleString("es-AR")} R$ · le quedan ${active.daysLeft} día(s)</small>
-      </div>
-    </div>
-  `).join("") : '<div class="list-empty">Nadie registró pago hoy todavía.</div>';
-
-  $("pendingList").innerHTML = pending.length ? pending.map(m => `
-    <div class="row pending">
-      <div class="dot">●</div>
-      <div class="info">
-        <strong>${esc(m.name)}</strong>
-        <small>Debe la cuota de hoy</small>
-      </div>
-    </div>
-  `).join("") : '<div class="list-empty">🎉 ¡Toda la familia pagó hoy!</div>';
-
-  $("teamList").innerHTML = members.length ? [...members]
-    .sort((a, b) => a.name.localeCompare(b.name, "es"))
-    .map(m => {
-      const st = getMemberStatus(m.id, today);
-      const initials = m.name.trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-      return `
-        <div class="team-row st-${st.class}">
-          <div class="team-avatar">${esc(initials)}</div>
-          <div class="tinfo"><strong>${esc(m.name)}</strong></div>
-          <span class="status ${st.class}">${esc(st.label)}</span>
-        </div>
-      `;
-    }).join("") : '<div class="list-empty">Todavía no hay integrantes registrados.</div>';
+function updateConnState() {
+  if (membersLoaded && paymentsLoaded) {
+    setConnState("ok", `Sincronizado · ${members.length} integrantes · ${payments.length} pagos`);
+  } else if (membersLoaded || paymentsLoaded) {
+    setConnState("loading", "Sincronizando datos...");
+  } else {
+    setConnState("loading", "Conectando con Firebase...");
+  }
 }
 
-/* 📖 BIBLIA RP */
+// ============================================================
+// RENDER PRINCIPAL
+// ============================================================
+function renderLive() {
+  try {
+    const today = localDate();
+    $("todayLabel").textContent = `Hoy: ${formatDateLong(today)} · Cuota diaria: 1.000 R$`;
+
+    const paid = [];
+    const pending = [];
+
+    members.forEach(m => {
+      if (!m || !m.id) return;
+      const ap = getActivePayment(m.id, today);
+      if (ap) paid.push({ member: m, active: ap });
+      else pending.push(m);
+    });
+
+    paid.sort((a, b) => (a.member.name || "").localeCompare(b.member.name || "", "es"));
+    pending.sort((a, b) => (a.name || "").localeCompare(b.name || "", "es"));
+
+    $("statMembers").textContent = members.length;
+    $("statPaid").textContent = paid.length;
+    $("statPending").textContent = pending.length;
+    $("paidCount").textContent = paid.length;
+    $("pendingCount").textContent = pending.length;
+    $("membersTotal").textContent = members.length;
+
+    const pct = members.length ? Math.round((paid.length / members.length) * 100) : 0;
+    $("progressPct").textContent = pct + "%";
+    $("progressFill").style.width = pct + "%";
+
+    $("paidList").innerHTML = paid.length ? paid.map(({ member, active }) => `
+      <div class="row paid">
+        <div class="dot">✓</div>
+        <div class="info">
+          <strong>${esc(member.name)}</strong>
+          <small>${(active.payment.amount || 1000).toLocaleString("es-AR")} R$ · le quedan ${active.daysLeft} día(s)</small>
+        </div>
+      </div>
+    `).join("") : '<div class="list-empty">Nadie registró pago hoy todavía.</div>';
+
+    $("pendingList").innerHTML = pending.length ? pending.map(m => `
+      <div class="row pending">
+        <div class="dot">●</div>
+        <div class="info">
+          <strong>${esc(m.name)}</strong>
+          <small>Debe la cuota de hoy</small>
+        </div>
+      </div>
+    `).join("") : '<div class="list-empty">🎉 ¡Toda la familia pagó hoy!</div>';
+
+    const validMembers = members.filter(m => m && m.id && m.name);
+    $("teamList").innerHTML = validMembers.length ? [...validMembers]
+      .sort((a, b) => a.name.localeCompare(b.name, "es"))
+      .map(m => {
+        const st = getMemberStatus(m.id, today);
+        const initials = (m.name || "").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "?";
+        return `
+          <div class="team-row st-${st.class}">
+            <div class="team-avatar">${esc(initials)}</div>
+            <div class="tinfo"><strong>${esc(m.name)}</strong></div>
+            <span class="status ${st.class}">${esc(st.label)}</span>
+          </div>
+        `;
+      }).join("") : '<div class="list-empty">Todavía no hay integrantes registrados.</div>';
+  } catch (error) {
+    console.error("[RENDER] Error en renderLive:", error);
+  }
+}
+
+// ============================================================
+// BIBLIA RP
+// ============================================================
 const BIBLE_RULES = [
   { tag: "MDM", text: "prohibido matar o dañar a 3 o más jugadores sin motivo válido de RP." },
   { tag: "RDM", text: "prohibido iniciar tiroteos aleatorios o entrar en acciones sin estar involucrado." },
@@ -1113,7 +804,9 @@ $("bibleList").innerHTML = BIBLE_RULES.map((r, i) => `
   </div>
 `).join("");
 
-/* 📱 NAVEGACIÓN */
+// ============================================================
+// NAVEGACIÓN
+// ============================================================
 function switchTab(name) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
@@ -1130,19 +823,27 @@ document.querySelectorAll(".quick-btn[data-goto]").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.goto));
 });
 
-/* 🖼️ Wallpaper */
-(function loadWallpaper() {
-  const candidates = ['wallpaper.jpg','./wallpaper.jpg','wallpaper.jpeg','wallpaper.png','wallpaper.webp','wallpaper.JPG','img/wallpaper.jpg','assets/wallpaper.jpg'];
-  let i = 0;
-  (function tryNext() {
-    if (i >= candidates.length) return;
-    const src = candidates[i++];
-    const img = new Image();
-    img.onload = () => { if (src !== 'wallpaper.jpg') document.documentElement.style.setProperty('--wallpaper', `url('${src}')`); };
-    img.onerror = tryNext;
-    img.src = src;
-  })();
-})();
+// ============================================================
+// DETECCIÓN DE ONLINE/OFFLINE
+// ============================================================
+window.addEventListener("online", () => {
+  console.log("[RED] Online - reconectando");
+  enableNetwork(db).then(() => setConnState("loading", "Reconectando..."));
+});
+
+window.addEventListener("offline", () => {
+  console.log("[RED] Offline");
+  setConnState("error", "Sin conexión a internet");
+});
+
+window.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    console.log("[VISIBILIDAD] Tab visible - forzando re-render");
+    if (membersLoaded && paymentsLoaded) renderLive();
+  }
+});
+
+console.log("[APP] Index.html inicializado correctamente");
 </script>
 
 </body>
