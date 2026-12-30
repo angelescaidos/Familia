@@ -99,7 +99,6 @@ body::after {
 .orb-1 { width: 320px; height: 320px; background: #00f3ff; top: -90px; left: -110px; }
 .orb-2 { width: 280px; height: 280px; background: #0077ff; bottom: 8%; right: -120px; animation-delay: -4s; }
 
-/* BARRA DE ESTADO DE CONEXIÓN */
 .conn-bar {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -325,6 +324,70 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 
 .acc-body { padding: 18px 20px 20px; }
 
+/* NUEVO: Estilos para las reglas de la familia */
+.family-rules { display: grid; gap: 12px; }
+
+.family-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  border-left: 4px solid var(--warning);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.family-rule:hover {
+  border-color: var(--warning);
+  box-shadow: 0 0 16px var(--warning-glow);
+  transform: translateX(4px);
+}
+
+.family-rule.critical {
+  border-left-color: var(--danger);
+  border-color: rgba(255, 42, 109, 0.35);
+  background: rgba(255, 42, 109, 0.08);
+}
+
+.family-rule.critical:hover {
+  border-color: var(--danger);
+  box-shadow: 0 0 16px var(--danger-glow);
+}
+
+.family-rule .fr-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px var(--warning-glow));
+  line-height: 1;
+}
+
+.family-rule.critical .fr-icon {
+  filter: drop-shadow(0 0 6px var(--danger-glow));
+}
+
+.family-rule .fr-text {
+  font-size: 14px;
+  color: #eafdff;
+  line-height: 1.5;
+  letter-spacing: 0.3px;
+}
+
+.family-rule .fr-text strong {
+  color: var(--warning);
+  text-shadow: 0 0 8px var(--warning-glow);
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+}
+
+.family-rule.critical .fr-text strong {
+  color: var(--danger);
+  text-shadow: 0 0 8px var(--danger-glow);
+}
+
 .rank-block { margin-bottom: 18px; }
 .rank-block:last-child { margin-bottom: 0; }
 .rank-block h4 { font-size: 15px; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(0, 243, 255, 0.18); }
@@ -379,6 +442,8 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
   .quick-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; }
   .quick-btn .qi { margin: 0; font-size: 18px; }
   .panel { padding: 20px 16px; }
+  .family-rule { padding: 12px; }
+  .family-rule .fr-text { font-size: 13px; }
 }
 </style>
 </head>
@@ -491,6 +556,88 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
       <p style="color:var(--text-muted); font-size:13px; margin-top:6px;">Tocá cada sección para desplegarla.</p>
     </div>
 
+    <!-- NUEVA SECCIÓN: REGLAS DE LA FAMILIA -->
+    <details class="acc" open>
+      <summary>⚔️ REGLAS DE LA FAMILIA</summary>
+      <div class="acc-body">
+        <p style="color:var(--text-muted); font-size:13px; margin-bottom:18px; letter-spacing:0.5px;">
+          Estas son las <strong style="color:var(--warning);">reglas innegociables</strong> de Ángeles Caídos. Su incumplimiento conlleva sanciones que pueden llegar hasta la <strong style="color:var(--danger);">expulsión inmediata</strong> de la familia.
+        </p>
+
+        <div class="family-rules">
+
+          <div class="family-rule critical">
+            <span class="fr-icon">💰</span>
+            <div class="fr-text">
+              <strong>PAGO DIARIO OBLIGATORIO</strong>
+              Todos los integrantes deben abonar la cuota diaria de 1.000 R$. El pago sostiene la infraestructura, mansiones y abastecimiento de la familia. Sin excepciones.
+            </div>
+          </div>
+
+          <div class="family-rule critical">
+            <span class="fr-icon">⚔️</span>
+            <div class="fr-text">
+              <strong>ASISTIR A GUERRAS DE FAMILIAS</strong>
+              Participar responsablemente en cada guerra de familias. Dar aviso previo si no podés asistir. La ausencia sin aviso es considerada falta grave.
+            </div>
+          </div>
+
+          <div class="family-rule critical">
+            <span class="fr-icon">🚪</span>
+            <div class="fr-text">
+              <strong>+3 DÍAS INACTIVO = EXPULSIÓN</strong>
+              Más de 3 días consecutivos de inactividad sin justificación significa <strong style="color:var(--danger);">eliminación automática</strong> de la familia. La disciplina no se negocia.
+            </div>
+          </div>
+
+          <div class="family-rule critical">
+            <span class="fr-icon">📝</span>
+            <div class="fr-text">
+              <strong>JUSTIFICAR AUSENCIAS EN GUERRA</strong>
+              Si no podés ir a guerra, <strong style="color:var(--danger);">debés justificarlo sí o sí</strong> con la administración o vicelíderes. No avisar es peor que no ir.
+            </div>
+          </div>
+
+          <div class="family-rule">
+            <span class="fr-icon">🚫</span>
+            <div class="fr-text">
+              <strong>PROHIBIDO TK (TEAM KILL)</strong>
+              Queda terminantemente prohibido matar, dañar o robar a cualquier integrante de la familia. El fuego amigo se castiga con degradación o expulsión.
+            </div>
+          </div>
+
+          <div class="family-rule">
+            <span class="fr-icon">🤝</span>
+            <div class="fr-text">
+              <strong>RESPETO ENTRE INTEGRANTES</strong>
+              No faltar el respeto a ningún miembro de la familia. Las diferencias se hablan con madurez, no con insultos ni toxicidad en el chat o voz.
+            </div>
+          </div>
+
+          <div class="family-rule critical">
+            <span class="fr-icon">👑</span>
+            <div class="fr-text">
+              <strong>RESPETO A LA ADMINISTRACIÓN</strong>
+              El respeto al Líder, Vicelíderes y Administradores es absoluto. Cuestionar órdenes de manera irrespetuosa o insubordinarse es causal de sanción directa.
+            </div>
+          </div>
+
+          <div class="family-rule">
+            <span class="fr-icon">☠️</span>
+            <div class="fr-text">
+              <strong>PROHIBIDA LA TOXICIDAD</strong>
+              Cero tolerancia con insultos, humillaciones, racismo, discriminación o cualquier forma de toxicidad dentro y fuera del servidor. Somos ángeles caídos, no basura.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="acc-note" style="margin-top:20px;">
+          ⚠️ <strong>ADVERTENCIA FINAL:</strong> El desconocimiento de estas reglas no te exime de cumplirlas. Al entrar a la familia, aceptás todas las normas. <strong>La disciplina es lo que nos mantiene en el #1 de LATAM.</strong>
+        </div>
+      </div>
+    </details>
+
     <details class="acc">
       <summary>👑 GUÍA DE RANGOS</summary>
       <div class="acc-body">
@@ -536,7 +683,7 @@ details.acc[open] summary { border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, collection, onSnapshot, enableNetwork, disableNetwork } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, enableNetwork } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAJ6vYuvVHDcOwKdqm-QI7-_j9mj8LwqlA",
@@ -552,26 +699,18 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
-// ESTADO DE LA APP
 let members = [];
 let payments = [];
 let membersLoaded = false;
 let paymentsLoaded = false;
 const GRACE_PERIOD_DAYS = 14;
 
-// ============================================================
-// UI DE CONEXIÓN
-// ============================================================
 function setConnState(state, text) {
   const bar = $("connBar");
   bar.className = "conn-bar " + state;
   $("connText").textContent = text;
-  console.log(`[CONEXIÓN] ${state}: ${text}`);
 }
 
-// ============================================================
-// HELPERS
-// ============================================================
 function esc(str) { const d = document.createElement('div'); d.textContent = str || ''; return d.innerHTML; }
 
 function localDate() {
@@ -590,7 +729,6 @@ function formatDateLong(dateStr) {
   return `${p[2]}/${p[1]}/${p[0]}`;
 }
 
-// Convierte Timestamp de Firebase o string a Date
 function toDate(value) {
   if (!value) return null;
   if (typeof value === 'string') return new Date(value);
@@ -599,19 +737,13 @@ function toDate(value) {
   return null;
 }
 
-// ============================================================
-// LÓGICA DE PAGOS Y ESTADO
-// ============================================================
 function getActivePayment(memberId, date) {
   const mp = payments.filter(p => p && p.memberId === memberId && p.paid === true);
   for (const payment of mp) {
-    const paymentDate = new Date(payment.date);
-    paymentDate.setHours(0,0,0,0);
-    const checkDate = new Date(date);
-    checkDate.setHours(0,0,0,0);
+    const paymentDate = new Date(payment.date); paymentDate.setHours(0,0,0,0);
+    const checkDate = new Date(date); checkDate.setHours(0,0,0,0);
     const coverageDays = payment.coverageDays || 1;
-    const endDate = new Date(paymentDate);
-    endDate.setDate(endDate.getDate() + coverageDays - 1);
+    const endDate = new Date(paymentDate); endDate.setDate(endDate.getDate() + coverageDays - 1);
     if (checkDate >= paymentDate && checkDate <= endDate) {
       return { payment, daysLeft: daysBetween(checkDate, endDate) + 1 };
     }
@@ -620,8 +752,7 @@ function getActivePayment(memberId, date) {
 }
 
 function getLastPayment(memberId) {
-  const mp = payments
-    .filter(p => p && p.memberId === memberId && p.paid === true)
+  const mp = payments.filter(p => p && p.memberId === memberId && p.paid === true)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   return mp.length ? mp[0] : null;
 }
@@ -650,14 +781,10 @@ function getMemberStatus(memberId, referenceDate) {
   return { label: "Vulnerable", class: "high" };
 }
 
-// ============================================================
-// LISTENERS DE FIREBASE (con includeMetadataChanges para forzar refresh)
-// ============================================================
-const membersUnsub = onSnapshot(
+onSnapshot(
   collection(db, "members"),
   { includeMetadataChanges: true },
   (snapshot) => {
-    console.log(`[FIREBASE] Members snapshot: ${snapshot.docs.length} docs, fromCache=${snapshot.metadata.fromCache}`);
     members = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
     membersLoaded = true;
     updateConnState();
@@ -665,15 +792,14 @@ const membersUnsub = onSnapshot(
   },
   (error) => {
     console.error("[FIREBASE] Members error:", error);
-    setConnState("error", `Error al cargar integrantes: ${error.code || error.message}`);
+    setConnState("error", `Error: ${error.code || error.message}`);
   }
 );
 
-const paymentsUnsub = onSnapshot(
+onSnapshot(
   collection(db, "payments"),
   { includeMetadataChanges: true },
   (snapshot) => {
-    console.log(`[FIREBASE] Payments snapshot: ${snapshot.docs.length} docs, fromCache=${snapshot.metadata.fromCache}`);
     payments = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p !== null);
     paymentsLoaded = true;
     updateConnState();
@@ -681,23 +807,18 @@ const paymentsUnsub = onSnapshot(
   },
   (error) => {
     console.error("[FIREBASE] Payments error:", error);
-    setConnState("error", `Error al cargar pagos: ${error.code || error.message}`);
+    setConnState("error", `Error: ${error.code || error.message}`);
   }
 );
 
 function updateConnState() {
   if (membersLoaded && paymentsLoaded) {
     setConnState("ok", `Sincronizado · ${members.length} integrantes · ${payments.length} pagos`);
-  } else if (membersLoaded || paymentsLoaded) {
-    setConnState("loading", "Sincronizando datos...");
   } else {
-    setConnState("loading", "Conectando con Firebase...");
+    setConnState("loading", "Sincronizando datos...");
   }
 }
 
-// ============================================================
-// RENDER PRINCIPAL
-// ============================================================
 function renderLive() {
   try {
     const today = localDate();
@@ -762,13 +883,10 @@ function renderLive() {
         `;
       }).join("") : '<div class="list-empty">Todavía no hay integrantes registrados.</div>';
   } catch (error) {
-    console.error("[RENDER] Error en renderLive:", error);
+    console.error("[RENDER] Error:", error);
   }
 }
 
-// ============================================================
-// BIBLIA RP
-// ============================================================
 const BIBLE_RULES = [
   { tag: "MDM", text: "prohibido matar o dañar a 3 o más jugadores sin motivo válido de RP." },
   { tag: "RDM", text: "prohibido iniciar tiroteos aleatorios o entrar en acciones sin estar involucrado." },
@@ -804,9 +922,6 @@ $("bibleList").innerHTML = BIBLE_RULES.map((r, i) => `
   </div>
 `).join("");
 
-// ============================================================
-// NAVEGACIÓN
-// ============================================================
 function switchTab(name) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
@@ -823,27 +938,19 @@ document.querySelectorAll(".quick-btn[data-goto]").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.goto));
 });
 
-// ============================================================
-// DETECCIÓN DE ONLINE/OFFLINE
-// ============================================================
 window.addEventListener("online", () => {
-  console.log("[RED] Online - reconectando");
   enableNetwork(db).then(() => setConnState("loading", "Reconectando..."));
 });
 
 window.addEventListener("offline", () => {
-  console.log("[RED] Offline");
   setConnState("error", "Sin conexión a internet");
 });
 
 window.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") {
-    console.log("[VISIBILIDAD] Tab visible - forzando re-render");
-    if (membersLoaded && paymentsLoaded) renderLive();
+  if (document.visibilityState === "visible" && membersLoaded && paymentsLoaded) {
+    renderLive();
   }
 });
-
-console.log("[APP] Index.html inicializado correctamente");
 </script>
 
 </body>
