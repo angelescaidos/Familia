@@ -279,7 +279,7 @@ footer { text-align: center; padding: 30px 20px 40px; color: var(--text-muted); 
   <div class="panel">
     <div class="panel-corner-label">DETALLE</div>
     <h2 class="neon-text">💰 DESGLOSE POR TIPO DE PAGO</h2>
-    <div id="typeBreakdown"><div class="empty">Sin pagos registrados hoy todavía.</div></div>
+    <div id="typeBreakdown"><div class="empty">Sin pagos registrados en esta fecha.</div></div>
   </div>
 </section>
 
@@ -315,8 +315,9 @@ footer { text-align: center; padding: 30px 20px 40px; color: var(--text-muted); 
   <div class="panel">
     <div class="panel-corner-label">REGISTROS</div>
     <h2 class="neon-text">📊 HISTORIAL DE PAGOS</h2>
-    <p class="text-muted" style="margin-top:-10px; margin-bottom:20px; font-size:13px;">Todos los pagos registrados, organizados por día real.</p>
+    <p class="text-muted" style="margin-top:-10px; margin-bottom:20px; font-size:13px;">Todos los pagos válidos, organizados por día real.</p>
     <div id="historyList"></div>
+    <button class="secondary full" id="cleanupBtn" style="margin-top:14px;">🧹 LIMPIAR REGISTROS MUERTOS</button>
   </div>
 </section>
 
@@ -437,7 +438,6 @@ setInterval(() => {
   if (nt !== todayStr) {
     todayStr = nt;
     if (dateTrackingToday) { $("date").value = todayStr; updateDateLabel(); }
-    console.log("[RELOJ] Cambio de día → re-render");
     render();
   }
 }, 1000);
@@ -452,9 +452,12 @@ function connectionStatus(html, color, pulse) {
   c.style.animation = pulse ? "pulse-red 1.5s infinite" : "none";
 }
 
+/* ✅ CONTADORES REALES: pagos activos de HOY + historial válido */
 function updateConn() {
+  const validos = payments.filter(p => p.paid === true);
+  const activosHoy = members.filter(m => getActivePayment(m.id, todayStr)).length;
   if (membersLoaded && paymentsLoaded) {
-    connectionStatus(`BASE DE DATOS CONECTADA · 🕐 <span data-clock>${nowClock()}</span> · sync ${lastSyncTime}`, "var(--success)", false);
+    connectionStatus(`BASE DE DATOS CONECTADA · 🕐 <span data-clock>${nowClock()}</span> · sync ${lastSyncTime} · ${members.length} miembros · ${activosHoy} pagos hoy · ${validos.length} en historial`, "var(--success)", false);
   } else {
     connectionStatus(`SINCRONIZANDO... · 🕐 <span data-clock>${nowClock()}</span>`, "var(--primary)", false);
   }
@@ -575,7 +578,6 @@ async function registerDailyPayment(memberId) {
   const date = $("date").value;
   if (!date) { showToast("Seleccioná una fecha primero.", "error"); return; }
 
-  // 🚫 GUARDIA ANTI-DUPLICADOS: si ya tiene cobertura ese día, no crea otro pago
   const existing = getActivePayment(memberId, date);
   if (existing) {
     showToast("Ya tiene cobertura activa ese día. Editá el pago existente.", "info");
@@ -681,9 +683,25 @@ async function deleteCurrentPayment() {
   } catch (e) { showError(e); }
 }
 
+/* 🧹 LIMPIADOR DE REGISTROS MUERTOS (paid:false o huérfanos) */
+async function cleanupDeadPayments() {
+  const dead = payments.filter(p => p.paid !== true || !members.some(m => m.id === p.memberId));
+  if (!dead.length) { showToast("🧹 No hay registros muertos para limpiar.", "info"); return; }
+  if (!confirm(`Se eliminarán ${dead.length} registro(s) inválido(s) (pagos apagados o de integrantes que ya no existen). ¿Continuar?`)) return;
+  try {
+    for (let i = 0; i < dead.length; i += 450) {
+      const batch = writeBatch(db);
+      dead.slice(i, i + 450).forEach(p => batch.delete(doc(db, "payments", p.id)));
+      await batch.commit();
+    }
+    showToast(`🧹 ${dead.length} registro(s) muerto(s) eliminado(s) de la base`, "success");
+  } catch (e) { showError(e); }
+}
+
 $("cancelPaymentBtn").addEventListener("click", closePaymentModal);
 $("deletePaymentBtn").addEventListener("click", deleteCurrentPayment);
 $("savePaymentBtn").addEventListener("click", savePayment);
+$("cleanupBtn").addEventListener("click", cleanupDeadPayments);
 $("quick6k").addEventListener("click", () => fillPayment(6000, 6));
 $("quick8k").addEventListener("click", () => fillPayment(8000, 8));
 $("quick10k").addEventListener("click", () => fillPayment(10000, 7));
@@ -857,7 +875,7 @@ function renderAllMembers(query = "") {
   const all = $("allMembers");
   all.innerHTML = "";
   $("totalBandMembers").textContent = members.length;
-  const date = $("date").value;
+  const date = $("date").value || todayStr;
   const ordered = sortedMembers(date);
   const filtered = query ? ordered.filter(m => (m.name || "").toLowerCase().includes(query) || ((m.phone || "").includes(query))) : ordered;
   if (!filtered.length) { all.innerHTML = `<div class="empty">${query ? 'Sin resultados para "' + query + '"' : 'Agregá tu primer integrante arriba.'}</div>`; return; }
@@ -948,6 +966,7 @@ function render() {
     renderRisk(date);
     renderAllMembers($("searchMembers") ? $("searchMembers").value.trim().toLowerCase() : "");
     renderHistory();
+    updateConn();
   } catch (e) { console.error("[RENDER]", e); }
 }
 
@@ -955,7 +974,6 @@ function renderHistory() {
   const container = $("historyList");
   container.innerHTML = "";
 
-  // 🗑️ Solo pagos con integrante existente (nada de totales fantasma)
   const validPayments = payments.filter(p => p.paid === true && members.some(m => m.id === p.memberId));
   const dates = [...new Set(validPayments.map(p => p.date))].sort().reverse();
 
@@ -978,6 +996,7 @@ function renderHistory() {
 
     dayPayments.forEach(payment => {
       const member = members.find(m => m.id === payment.memberId);
+      if (!member) return;
       const coverage = payment.coverageDays || 1;
       const endStr = dayStr(addDays(parseDay(payment.date), coverage - 1));
       const line = document.createElement("p");
