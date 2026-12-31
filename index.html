@@ -68,16 +68,61 @@ body::after { content: ""; position: fixed; inset: 0; background: radial-gradien
 .orb-1 { width: 320px; height: 320px; background: #00f3ff; top: -90px; left: -110px; }
 .orb-2 { width: 280px; height: 280px; background: #0077ff; bottom: 8%; right: -120px; animation-delay: -4s; }
 
-.conn-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 950; padding: 6px 14px; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; transition: var(--transition); }
-.conn-bar.ok { background: rgba(0,255,157,0.15); color: var(--success); border-bottom: 1px solid var(--success); }
-.conn-bar.loading { background: rgba(0,243,255,0.15); color: var(--primary); border-bottom: 1px solid var(--primary); }
-.conn-bar.error { background: rgba(255,42,109,0.2); color: var(--danger); border-bottom: 1px solid var(--danger); }
-.conn-bar .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; background: currentColor; animation: livePulse 1.5s infinite; }
+/* ============== HEADER + PÍLDORA DE SYNC MINI ============== */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 14px;
+  background: rgba(3,9,11,0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0,243,255,0.35);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.55);
+}
 
-.topbar { position: fixed; top: 28px; left: 0; right: 0; z-index: 900; display: flex; justify-content: center; align-items: center; padding: 13px 18px; background: rgba(3,9,11,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,243,255,0.35); box-shadow: 0 4px 24px rgba(0,0,0,0.55); }
-.topbar .brand { font-family: 'Permanent Marker', cursive; font-size: 19px; color: var(--primary); text-shadow: 0 0 12px var(--primary-glow); letter-spacing: 1px; }
+.topbar .brand {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(13px, 4.5vw, 19px);
+  color: var(--primary);
+  text-shadow: 0 0 12px var(--primary-glow);
+  letter-spacing: 1px;
+}
 
-main { max-width: 800px; margin: 0 auto; padding: 106px 16px 130px; }
+.sync-pill {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 50px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  border: 1px solid;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.sync-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: livePulse 1.5s infinite; flex-shrink: 0; }
+
+.sync-pill.ok { background: rgba(0,255,157,0.07); color: var(--success); border-color: rgba(0,255,157,0.35); }
+.sync-pill.loading { background: rgba(0,243,255,0.07); color: var(--primary); border-color: rgba(0,243,255,0.35); }
+.sync-pill.error { background: rgba(255,42,109,0.10); color: var(--danger); border-color: rgba(255,42,109,0.45); }
+
+@media (max-width: 430px) {
+  .sync-pill .clk { display: none; }
+}
+
+main { max-width: 800px; margin: 0 auto; padding: 74px 16px 130px; }
 .tab { display: none; }
 .tab.active { display: block; animation: fadeTab 0.4s ease; }
 
@@ -240,12 +285,11 @@ details.acc.gold-sum summary::after { color: var(--warning); }
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
 
-<div class="conn-bar loading" id="connBar">
-  <span class="dot"></span><span id="connText">Conectando con Firebase...</span>
-</div>
-
 <header class="topbar">
   <div class="brand">⚔️ ÁNGELES CAÍDOS ☠️🪽</div>
+  <div class="sync-pill loading" id="connBar">
+    <span class="dot"></span><span id="connText">CONECTANDO...</span>
+  </div>
 </header>
 
 <main>
@@ -463,24 +507,22 @@ setInterval(() => {
 }, 1000);
 
 /* ============================================================
-   📡 SINCRONIZACIÓN CON RECONEXIÓN AUTOMÁTICA
+   📡 PÍLDORA DE SYNC MINI + RECONEXIÓN AUTOMÁTICA
    ============================================================ */
 function setConn(state, text) {
-  const bar = $("connBar");
-  bar.className = "conn-bar " + state;
+  const pill = $("connBar");
+  pill.className = "sync-pill " + state;
   $("connText").innerHTML = text;
 }
 
-/* ✅ CONTADORES REALES: pagos activos de HOY + historial válido */
+/* ✅ Sin contadores de miembros/pagos: solo estado + sync, bien chiquito */
 function updateConn() {
-  const validos = payments.filter(p => p.paid === true);
-  const activosHoy = members.filter(m => getActivePayment(m.id, todayStr)).length;
   if (membersLoaded && paymentsLoaded) {
-    setConn("ok", `EN VIVO · 🕐 <span data-clock>${nowClock()}</span> · sync ${lastSyncTime} · ${members.length} miembros · ${activosHoy} pagos hoy · ${validos.length} en historial`);
+    setConn("ok", `<span class="clk">🕐 <span data-clock>${nowClock()}</span> · </span>sync ${lastSyncTime}`);
   } else if (membersLoaded || paymentsLoaded) {
-    setConn("loading", `SINCRONIZANDO... · 🕐 <span data-clock>${nowClock()}</span>`);
+    setConn("loading", `SYNC...`);
   } else {
-    setConn("loading", `CONECTANDO CON FIREBASE... · 🕐 <span data-clock>${nowClock()}</span>`);
+    setConn("loading", `CONECTANDO...`);
   }
 }
 
@@ -493,7 +535,7 @@ function liveQuery(ref, onData, label) {
       onData(snap);
     }, err => {
       console.error(`[SYNC] ${label}:`, err);
-      setConn("error", `⚠ ERROR DE SYNC (${label}) · reintentando...`);
+      setConn("error", `⚠ ERROR`);
       setTimeout(subscribe, backoff = Math.min(backoff * 2, 15000));
     });
   }
@@ -515,7 +557,7 @@ liveQuery(collection(db, "payments"), snap => {
 }, "payments");
 
 window.addEventListener("online", updateConn);
-window.addEventListener("offline", () => setConn("error", "📡 SIN INTERNET · último sync " + lastSyncTime));
+window.addEventListener("offline", () => setConn("error", `📡 SIN NET`));
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && membersLoaded && paymentsLoaded) renderLive();
 });
